@@ -1,0 +1,25 @@
+{
+  "name": "dsh-aska-voice",
+  "version": "2.3.0",
+  "type": "module",
+  "description": "为 DSH Web 添加本地朗读、中文听写和连续对话。支持中译日、Windows 系统语音、GPT-SoVITS v2 和 ASKA。",
+  "author": "xulu-xurui",
+  "repository": {"type": "git", "url": "git+https://github.com/xulu-xurui/dsh-aska-voice.git"},
+  "homepage": "https://github.com/xulu-xurui/dsh-aska-voice#readme",
+  "bugs": {"url": "https://github.com/xulu-xurui/dsh-aska-voice/issues"},
+  "files": ["lib/*.js", "lib/*.py", "cordis.patch.yml", "setup-translation.py", "setup-gsv.py", "setup-runtime.py", "gsv-assets.json", "LICENSE", "README.md", "NOTICE.md"],
+  "license": "GPL-3.0-only",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "keywords": ["dsh-plugin", "deepseek-harness"],
+  "dsh": {
+    "bundle": {"patch": "./cordis.patch.yml"},
+    "client": {"platform": "web", "immediately": true, "inject": []},
+    "compatibility": {"dsh": ">=0.2.1-rc.5"}
+  }
+}
